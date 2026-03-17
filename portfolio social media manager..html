@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD Saddam Ansari | Social Media Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --text: #f0f0f5;
+    --muted: #8888a0;
+    --card: #13131e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 0.875rem;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-badge {
+    font-size: 0.75rem; padding: 4px 12px;
+    background: rgba(108,99,255,0.15);
+    color: #a09aff;
+    border: 0.5px solid rgba(108,99,255,0.3);
+    border-radius: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(108,99,255,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(255,101,132,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(67,233,123,0.07) 0%, transparent 50%);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    color: #a09aff;
+    background: rgba(108,99,255,0.12);
+    border: 0.5px solid rgba(108,99,255,0.25);
+    padding: 5px 16px; border-radius: 20px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name span { color: var(--accent); }
+
+  .hero-title {
+    font-size: 1.2rem; color: var(--muted);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1rem; color: var(--muted);
+    max-width: 540px; margin: 0 auto 2rem;
+    line-height: 1.8;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #fff; font-size: 0.9rem; font-weight: 500;
+    border: none; border-radius: 8px;
+    text-decoration: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-secondary {
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--text); font-size: 0.9rem; font-weight: 500;
+    border: 0.5px solid var(--border2); border-radius: 8px;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { background: var(--bg3); transform: translateY(-1px); }
+
+  /* STATS */
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  .stat-item {
+    padding: 2.5rem 1.5rem; text-align: center;
+    border-right: 0.5px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--text); display: block;
+  }
+
+  .stat-num .accent { color: var(--accent); }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: #a09aff; margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700; margin-bottom: 0.75rem;
+  }
+
+  .section-sub {
+    color: var(--muted); font-size: 1rem;
+    max-width: 520px; margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(108,99,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 1rem;
+  }
+
+  .skill-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 6px; }
+  .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .project-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--border2); }
+
+  .proj-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: rgba(108,99,255,0.4);
+    padding-top: 3px;
+  }
+
+  .proj-tag {
+    display: inline-block;
+    font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+    background: rgba(108,99,255,0.12);
+    color: #a09aff;
+    border: 0.5px solid rgba(108,99,255,0.2);
+    margin-bottom: 0.6rem;
+  }
+
+  .project-card h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.6rem; }
+  .project-card p { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.8; }
+
+  .proj-results {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+
+  .result-pill {
+    font-size: 0.8rem; padding: 4px 12px;
+    background: rgba(67,233,123,0.08);
+    color: #43e97b;
+    border: 0.5px solid rgba(67,233,123,0.2);
+    border-radius: 20px;
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--border2); }
+
+  .cert-icon {
+    font-size: 1.5rem; flex-shrink: 0;
+    width: 42px; height: 42px;
+    background: rgba(108,99,255,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cert-info h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 3px; }
+  .cert-info span { font-size: 0.78rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--bg2); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none; color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { border-color: var(--border2); transform: translateX(4px); }
+
+  .contact-link-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: rgba(108,99,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+
+  .contact-link-info small { font-size: 0.75rem; color: var(--muted); display: block; }
+  .contact-link-info span { font-size: 0.9rem; font-weight: 500; }
+
+  .contact-note {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+  }
+
+  .contact-note h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 0.75rem;
+  }
+
+  .contact-note p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+
+  .available-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.8rem;
+    color: #43e97b;
+    background: rgba(67,233,123,0.08);
+    border: 0.5px solid rgba(67,233,123,0.2);
+    padding: 6px 14px; border-radius: 20px;
+  }
+
+  .dot { width: 6px; height: 6px; background: #43e97b; border-radius: 50%; animation: pulse 1.5s infinite; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 0.5px solid var(--border);
+    color: var(--muted); font-size: 0.82rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .proj-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MS Ansari</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="nav-badge">Available for Opportunities</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Social Media Manager</span>
+    <h1 class="hero-name">MD Saddam <span>Ansari</span></h1>
+    <p class="hero-title">Social Media Manager</p>
+    <p class="hero-desc">
+      Passionate about building brands and communities through strategic social media content.
+      Specialized in Instagram, Facebook &amp; LinkedIn growth, content creation, and
+      performance-driven campaigns.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-num"><span class="accent">150</span>%</span>
+    <p class="stat-lbl">Engagement Rate Growth</p>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num"><span class="accent">5K</span>+</span>
+    <p class="stat-lbl">Organic Followers Gained</p>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num"><span class="accent">3</span>x</span>
+    <p class="stat-lbl">Content Reach Increased</p>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num"><span class="accent">20</span>+</span>
+    <p class="stat-lbl">Monthly Organic Leads</p>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-tag">What I Do</p>
+    <h2 class="section-title">Core Skills</h2>
+    <p class="section-sub">
+      A focused social media toolkit built through hands-on experience, campaigns, and
+      continuous learning across platforms.
+    </p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <h3>Instagram Marketing</h3>
+        <p>Reels strategy, story content, hashtag research, organic growth, and community engagement for brand building.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📘</div>
+        <h3>Facebook Marketing</h3>
+        <p>Facebook page management, targeted ad campaigns, audience building, and lead generation using Meta tools.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💼</div>
+        <h3>LinkedIn Strategy</h3>
+        <p>Thought leadership content, B2B brand awareness, professional community growth and organic reach building.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✍️</div>
+        <h3>Content Creation</h3>
+        <p>Captions, content calendars, brand storytelling, graphic creatives using Canva, and short-form video.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>Analytics &amp; Reporting</h3>
+        <p>Meta Insights, Instagram Analytics, LinkedIn Analytics — tracking KPIs and presenting growth reports.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎯</div>
+        <h3>Paid Social Campaigns</h3>
+        <p>Meta Ads Manager — campaign setup, audience targeting, A/B testing creatives, and budget optimization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--bg2);">
+  <div class="container">
+    <p class="section-tag">Work &amp; Results</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">
+      Real campaigns and content strategies with measurable results — from organic growth to paid social performance.
+    </p>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div class="proj-num">01</div>
+        <div>
+          <span class="proj-tag">Instagram</span>
+          <h3>Brand Growth &amp; Reels Content Strategy</h3>
+          <p>Developed a Reels-first content strategy with consistent brand aesthetics and weekly content calendar. Managed daily community engagement and used trend-based content to drive organic growth.</p>
+          <div class="proj-results">
+            <span class="result-pill">+5,000 followers in 3 months</span>
+            <span class="result-pill">150% engagement growth</span>
+            <span class="result-pill">20+ monthly organic leads</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">02</div>
+        <div>
+          <span class="proj-tag">Facebook Ads</span>
+          <h3>Local Business Lead Generation via Meta Ads</h3>
+          <p>Ran targeted Facebook ad campaigns for a local service business. Managed ad creatives, audience targeting, and A/B testing of copy and visuals to reduce cost per lead significantly.</p>
+          <div class="proj-results">
+            <span class="result-pill">30% CPL reduction</span>
+            <span class="result-pill">5.1% conversion rate</span>
+            <span class="result-pill">3x ROAS on ₹50K/month budget</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">03</div>
+        <div>
+          <span class="proj-tag">LinkedIn</span>
+          <h3>B2B Thought Leadership &amp; Awareness Campaign</h3>
+          <p>Built a thought leadership content plan for a B2B company. Wrote long-form posts, polls, and carousels targeting professional audiences to increase brand visibility and inbound inquiries.</p>
+          <div class="proj-results">
+            <span class="result-pill">2x profile visits</span>
+            <span class="result-pill">+60% impressions</span>
+            <span class="result-pill">Strong inbound engagement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-num">04</div>
+        <div>
+          <span class="proj-tag">Content Strategy</span>
+          <h3>Multi-Platform Content Calendar &amp; Brand Identity</h3>
+          <p>Designed a unified content calendar across Instagram, Facebook, and LinkedIn for a D2C brand. Created brand guidelines, tone of voice, and visual identity for consistent cross-platform presence.</p>
+          <div class="proj-results">
+            <span class="result-pill">Consistent 4x/week posting</span>
+            <span class="result-pill">Unified brand voice</span>
+            <span class="result-pill">40% reach increase</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <p class="section-tag">Learning &amp; Growth</p>
+    <h2 class="section-title">Certifications &amp; Training</h2>
+    <p class="section-sub">
+      Industry certifications and workshops that strengthen my social media and digital marketing foundation.
+    </p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>Google Digital Marketing</h4>
+          <span>Google Skillshop</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📘</div>
+        <div class="cert-info">
+          <h4>Meta Blueprint – Facebook Ads</h4>
+          <span>Meta</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📱</div>
+        <div class="cert-info">
+          <h4>Social Media Marketing</h4>
+          <span>HubSpot Academy</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <div class="cert-info">
+          <h4>AI Marketing Tools Workshop</h4>
+          <span>Industry Workshop</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <div class="cert-info">
+          <h4>Google Analytics (GA4)</h4>
+          <span>Google Skillshop</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎨</div>
+        <div class="cert-info">
+          <h4>Canva for Social Media</h4>
+          <span>Canva Design School</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-tag">Let's Connect</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-links">
+          <a href="tel:+916291399098" class="contact-link">
+            <div class="contact-link-icon">📞</div>
+            <div class="contact-link-info">
+              <small>Phone</small>
+              <span>+91 6291399098</span>
+            </div>
+          </a>
+          <a href="mailto:smansari188@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-info">
+              <small>Email</small>
+              <span>smansari188@gmail.com</span>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/md-saddam-ansari-aa0a101a2/" target="_blank" class="contact-link">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-info">
+              <small>LinkedIn</small>
+              <span>MD Saddam Ansari</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-note">
+        <h3>Open to Opportunities</h3>
+        <p>
+          Looking for a Social Media Manager role where I can apply my skills in content
+          strategy, community building, and paid campaigns to help brands grow their
+          online presence and drive real business results.
+        </p>
+        <span class="available-badge">
+          <span class="dot"></span>
+          Available to Join
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>MD Saddam Ansari &nbsp;·&nbsp; © 2025 &nbsp;·&nbsp; Social Media Manager &nbsp;·&nbsp; Open to Work · India</p>
+</footer>
+
+</body>
+</html>
